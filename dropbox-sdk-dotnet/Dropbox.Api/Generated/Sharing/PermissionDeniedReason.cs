@@ -371,6 +371,29 @@ namespace Dropbox.Api.Sharing
         }
 
         /// <summary>
+        /// <para>Gets a value indicating whether this instance is
+        /// FolderContainsSharedFolder</para>
+        /// </summary>
+        public bool IsFolderContainsSharedFolder
+        {
+            get
+            {
+                return this is FolderContainsSharedFolder;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a FolderContainsSharedFolder, or <c>null</c>.</para>
+        /// </summary>
+        public FolderContainsSharedFolder AsFolderContainsSharedFolder
+        {
+            get
+            {
+                return this as FolderContainsSharedFolder;
+            }
+        }
+
+        /// <summary>
         /// <para>Gets a value indicating whether this instance is Other</para>
         /// </summary>
         public bool IsOther
@@ -496,6 +519,12 @@ namespace Dropbox.Api.Sharing
                     InsufficientPlan.Encoder.EncodeFields((InsufficientPlan)value, writer);
                     return;
                 }
+                if (value is FolderContainsSharedFolder)
+                {
+                    WriteProperty(".tag", "folder_contains_shared_folder", writer, enc.StringEncoder.Instance);
+                    FolderContainsSharedFolder.Encoder.EncodeFields((FolderContainsSharedFolder)value, writer);
+                    return;
+                }
                 if (value is Other)
                 {
                     WriteProperty(".tag", "other", writer, enc.StringEncoder.Instance);
@@ -565,6 +594,8 @@ namespace Dropbox.Api.Sharing
                         return RestrictedByParentFolder.Decoder.DecodeFields(reader);
                     case "insufficient_plan":
                         return InsufficientPlan.Decoder.DecodeFields(reader);
+                    case "folder_contains_shared_folder":
+                        return FolderContainsSharedFolder.Decoder.DecodeFields(reader);
                     default:
                         return Other.Decoder.DecodeFields(reader);
                 }
@@ -1645,6 +1676,77 @@ namespace Dropbox.Api.Sharing
                 {
                     return new InsufficientPlan(global::Dropbox.Api.Sharing.InsufficientPlan.Decoder.DecodeFields(reader));
                 }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>Folder contains another shared folder.</para>
+        /// </summary>
+        public sealed class FolderContainsSharedFolder : PermissionDeniedReason
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<FolderContainsSharedFolder> Encoder = new FolderContainsSharedFolderEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<FolderContainsSharedFolder> Decoder = new FolderContainsSharedFolderDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="FolderContainsSharedFolder"
+            /// /> class.</para>
+            /// </summary>
+            private FolderContainsSharedFolder()
+            {
+            }
+
+            /// <summary>
+            /// <para>A singleton instance of FolderContainsSharedFolder</para>
+            /// </summary>
+            public static readonly FolderContainsSharedFolder Instance = new FolderContainsSharedFolder();
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="FolderContainsSharedFolder" />.</para>
+            /// </summary>
+            private class FolderContainsSharedFolderEncoder : enc.StructEncoder<FolderContainsSharedFolder>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(FolderContainsSharedFolder value, enc.IJsonWriter writer)
+                {
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="FolderContainsSharedFolder" />.</para>
+            /// </summary>
+            private class FolderContainsSharedFolderDecoder : enc.StructDecoder<FolderContainsSharedFolder>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="FolderContainsSharedFolder"
+                /// />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override FolderContainsSharedFolder Create()
+                {
+                    return FolderContainsSharedFolder.Instance;
+                }
+
             }
 
             #endregion

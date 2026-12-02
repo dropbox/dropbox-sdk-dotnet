@@ -124,6 +124,52 @@ namespace Dropbox.Api.Sharing
         }
 
         /// <summary>
+        /// <para>Gets a value indicating whether this instance is
+        /// FolderIsInsideSharedFolder</para>
+        /// </summary>
+        public bool IsFolderIsInsideSharedFolder
+        {
+            get
+            {
+                return this is FolderIsInsideSharedFolder;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a FolderIsInsideSharedFolder, or <c>null</c>.</para>
+        /// </summary>
+        public FolderIsInsideSharedFolder AsFolderIsInsideSharedFolder
+        {
+            get
+            {
+                return this as FolderIsInsideSharedFolder;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets a value indicating whether this instance is
+        /// FolderContainsSharedFolder</para>
+        /// </summary>
+        public bool IsFolderContainsSharedFolder
+        {
+            get
+            {
+                return this is FolderContainsSharedFolder;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a FolderContainsSharedFolder, or <c>null</c>.</para>
+        /// </summary>
+        public FolderContainsSharedFolder AsFolderContainsSharedFolder
+        {
+            get
+            {
+                return this as FolderContainsSharedFolder;
+            }
+        }
+
+        /// <summary>
         /// <para>Gets a value indicating whether this instance is Other</para>
         /// </summary>
         public bool IsOther
@@ -183,6 +229,18 @@ namespace Dropbox.Api.Sharing
                     TooManyFiles.Encoder.EncodeFields((TooManyFiles)value, writer);
                     return;
                 }
+                if (value is FolderIsInsideSharedFolder)
+                {
+                    WriteProperty(".tag", "folder_is_inside_shared_folder", writer, enc.StringEncoder.Instance);
+                    FolderIsInsideSharedFolder.Encoder.EncodeFields((FolderIsInsideSharedFolder)value, writer);
+                    return;
+                }
+                if (value is FolderContainsSharedFolder)
+                {
+                    WriteProperty(".tag", "folder_contains_shared_folder", writer, enc.StringEncoder.Instance);
+                    FolderContainsSharedFolder.Encoder.EncodeFields((FolderContainsSharedFolder)value, writer);
+                    return;
+                }
                 if (value is Other)
                 {
                     WriteProperty(".tag", "other", writer, enc.StringEncoder.Instance);
@@ -229,6 +287,10 @@ namespace Dropbox.Api.Sharing
                         return NoPermission.Decoder.DecodeFields(reader);
                     case "too_many_files":
                         return TooManyFiles.Decoder.DecodeFields(reader);
+                    case "folder_is_inside_shared_folder":
+                        return FolderIsInsideSharedFolder.Decoder.DecodeFields(reader);
+                    case "folder_contains_shared_folder":
+                        return FolderContainsSharedFolder.Decoder.DecodeFields(reader);
                     default:
                         return Other.Decoder.DecodeFields(reader);
                 }
@@ -537,6 +599,148 @@ namespace Dropbox.Api.Sharing
                 protected override TooManyFiles Create()
                 {
                     return TooManyFiles.Instance;
+                }
+
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>This shared folder is inside another shared folder</para>
+        /// </summary>
+        public sealed class FolderIsInsideSharedFolder : UnshareFolderError
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<FolderIsInsideSharedFolder> Encoder = new FolderIsInsideSharedFolderEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<FolderIsInsideSharedFolder> Decoder = new FolderIsInsideSharedFolderDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="FolderIsInsideSharedFolder"
+            /// /> class.</para>
+            /// </summary>
+            private FolderIsInsideSharedFolder()
+            {
+            }
+
+            /// <summary>
+            /// <para>A singleton instance of FolderIsInsideSharedFolder</para>
+            /// </summary>
+            public static readonly FolderIsInsideSharedFolder Instance = new FolderIsInsideSharedFolder();
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="FolderIsInsideSharedFolder" />.</para>
+            /// </summary>
+            private class FolderIsInsideSharedFolderEncoder : enc.StructEncoder<FolderIsInsideSharedFolder>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(FolderIsInsideSharedFolder value, enc.IJsonWriter writer)
+                {
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="FolderIsInsideSharedFolder" />.</para>
+            /// </summary>
+            private class FolderIsInsideSharedFolderDecoder : enc.StructDecoder<FolderIsInsideSharedFolder>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="FolderIsInsideSharedFolder"
+                /// />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override FolderIsInsideSharedFolder Create()
+                {
+                    return FolderIsInsideSharedFolder.Instance;
+                }
+
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>This shared folder contains another shared folder.</para>
+        /// </summary>
+        public sealed class FolderContainsSharedFolder : UnshareFolderError
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<FolderContainsSharedFolder> Encoder = new FolderContainsSharedFolderEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<FolderContainsSharedFolder> Decoder = new FolderContainsSharedFolderDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="FolderContainsSharedFolder"
+            /// /> class.</para>
+            /// </summary>
+            private FolderContainsSharedFolder()
+            {
+            }
+
+            /// <summary>
+            /// <para>A singleton instance of FolderContainsSharedFolder</para>
+            /// </summary>
+            public static readonly FolderContainsSharedFolder Instance = new FolderContainsSharedFolder();
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="FolderContainsSharedFolder" />.</para>
+            /// </summary>
+            private class FolderContainsSharedFolderEncoder : enc.StructEncoder<FolderContainsSharedFolder>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(FolderContainsSharedFolder value, enc.IJsonWriter writer)
+                {
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="FolderContainsSharedFolder" />.</para>
+            /// </summary>
+            private class FolderContainsSharedFolderDecoder : enc.StructDecoder<FolderContainsSharedFolder>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="FolderContainsSharedFolder"
+                /// />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override FolderContainsSharedFolder Create()
+                {
+                    return FolderContainsSharedFolder.Instance;
                 }
 
             }
