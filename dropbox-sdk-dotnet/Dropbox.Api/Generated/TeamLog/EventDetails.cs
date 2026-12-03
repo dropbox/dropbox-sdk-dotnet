@@ -11072,6 +11072,29 @@ namespace Dropbox.Api.TeamLog
 
         /// <summary>
         /// <para>Gets a value indicating whether this instance is
+        /// RetrieveFrozenFileDetails</para>
+        /// </summary>
+        public bool IsRetrieveFrozenFileDetails
+        {
+            get
+            {
+                return this is RetrieveFrozenFileDetails;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a RetrieveFrozenFileDetails, or <c>null</c>.</para>
+        /// </summary>
+        public RetrieveFrozenFileDetails AsRetrieveFrozenFileDetails
+        {
+            get
+            {
+                return this as RetrieveFrozenFileDetails;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets a value indicating whether this instance is
         /// TeamFolderChangeStatusDetails</para>
         /// </summary>
         public bool IsTeamFolderChangeStatusDetails
@@ -18021,6 +18044,12 @@ namespace Dropbox.Api.TeamLog
                     SsoRemoveLogoutUrlDetails.Encoder.EncodeFields((SsoRemoveLogoutUrlDetails)value, writer);
                     return;
                 }
+                if (value is RetrieveFrozenFileDetails)
+                {
+                    WriteProperty(".tag", "retrieve_frozen_file_details", writer, enc.StringEncoder.Instance);
+                    RetrieveFrozenFileDetails.Encoder.EncodeFields((RetrieveFrozenFileDetails)value, writer);
+                    return;
+                }
                 if (value is TeamFolderChangeStatusDetails)
                 {
                     WriteProperty(".tag", "team_folder_change_status_details", writer, enc.StringEncoder.Instance);
@@ -20035,6 +20064,8 @@ namespace Dropbox.Api.TeamLog
                         return SsoRemoveLoginUrlDetails.Decoder.DecodeFields(reader);
                     case "sso_remove_logout_url_details":
                         return SsoRemoveLogoutUrlDetails.Decoder.DecodeFields(reader);
+                    case "retrieve_frozen_file_details":
+                        return RetrieveFrozenFileDetails.Decoder.DecodeFields(reader);
                     case "team_folder_change_status_details":
                         return TeamFolderChangeStatusDetails.Decoder.DecodeFields(reader);
                     case "team_folder_create_details":
@@ -62991,6 +63022,96 @@ namespace Dropbox.Api.TeamLog
                 public override SsoRemoveLogoutUrlDetails DecodeFields(enc.IJsonReader reader)
                 {
                     return new SsoRemoveLogoutUrlDetails(global::Dropbox.Api.TeamLog.SsoRemoveLogoutUrlDetails.Decoder.DecodeFields(reader));
+                }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>The retrieve frozen file details object</para>
+        /// </summary>
+        public sealed class RetrieveFrozenFileDetails : EventDetails
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<RetrieveFrozenFileDetails> Encoder = new RetrieveFrozenFileDetailsEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<RetrieveFrozenFileDetails> Decoder = new RetrieveFrozenFileDetailsDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="RetrieveFrozenFileDetails"
+            /// /> class.</para>
+            /// </summary>
+            /// <param name="value">The value</param>
+            public RetrieveFrozenFileDetails(global::Dropbox.Api.TeamLog.RetrieveFrozenFileDetails value)
+            {
+                this.Value = value;
+            }
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="RetrieveFrozenFileDetails"
+            /// /> class.</para>
+            /// </summary>
+            private RetrieveFrozenFileDetails()
+            {
+            }
+
+            /// <summary>
+            /// <para>Gets the value of this instance.</para>
+            /// </summary>
+            public global::Dropbox.Api.TeamLog.RetrieveFrozenFileDetails Value { get; private set; }
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="RetrieveFrozenFileDetails" />.</para>
+            /// </summary>
+            private class RetrieveFrozenFileDetailsEncoder : enc.StructEncoder<RetrieveFrozenFileDetails>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(RetrieveFrozenFileDetails value, enc.IJsonWriter writer)
+                {
+                    WriteProperty("retrieve_frozen_file_details", value.Value, writer, global::Dropbox.Api.TeamLog.RetrieveFrozenFileDetails.Encoder);
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="RetrieveFrozenFileDetails" />.</para>
+            /// </summary>
+            private class RetrieveFrozenFileDetailsDecoder : enc.StructDecoder<RetrieveFrozenFileDetails>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="RetrieveFrozenFileDetails"
+                /// />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override RetrieveFrozenFileDetails Create()
+                {
+                    return new RetrieveFrozenFileDetails();
+                }
+
+                /// <summary>
+                /// <para>Decode fields without ensuring start and end object.</para>
+                /// </summary>
+                /// <param name="reader">The json reader.</param>
+                /// <returns>The decoded object.</returns>
+                public override RetrieveFrozenFileDetails DecodeFields(enc.IJsonReader reader)
+                {
+                    return new RetrieveFrozenFileDetails(global::Dropbox.Api.TeamLog.RetrieveFrozenFileDetails.Decoder.DecodeFields(reader));
                 }
             }
 
