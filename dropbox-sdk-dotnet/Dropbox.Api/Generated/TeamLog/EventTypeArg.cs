@@ -10767,6 +10767,28 @@ namespace Dropbox.Api.TeamLog
         }
 
         /// <summary>
+        /// <para>Gets a value indicating whether this instance is RetrieveFrozenFile</para>
+        /// </summary>
+        public bool IsRetrieveFrozenFile
+        {
+            get
+            {
+                return this is RetrieveFrozenFile;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a RetrieveFrozenFile, or <c>null</c>.</para>
+        /// </summary>
+        public RetrieveFrozenFile AsRetrieveFrozenFile
+        {
+            get
+            {
+                return this as RetrieveFrozenFile;
+            }
+        }
+
+        /// <summary>
         /// <para>Gets a value indicating whether this instance is
         /// TeamFolderChangeStatus</para>
         /// </summary>
@@ -17605,6 +17627,12 @@ namespace Dropbox.Api.TeamLog
                     SsoRemoveLogoutUrl.Encoder.EncodeFields((SsoRemoveLogoutUrl)value, writer);
                     return;
                 }
+                if (value is RetrieveFrozenFile)
+                {
+                    WriteProperty(".tag", "retrieve_frozen_file", writer, enc.StringEncoder.Instance);
+                    RetrieveFrozenFile.Encoder.EncodeFields((RetrieveFrozenFile)value, writer);
+                    return;
+                }
                 if (value is TeamFolderChangeStatus)
                 {
                     WriteProperty(".tag", "team_folder_change_status", writer, enc.StringEncoder.Instance);
@@ -19613,6 +19641,8 @@ namespace Dropbox.Api.TeamLog
                         return SsoRemoveLoginUrl.Decoder.DecodeFields(reader);
                     case "sso_remove_logout_url":
                         return SsoRemoveLogoutUrl.Decoder.DecodeFields(reader);
+                    case "retrieve_frozen_file":
+                        return RetrieveFrozenFile.Decoder.DecodeFields(reader);
                     case "team_folder_change_status":
                         return TeamFolderChangeStatus.Decoder.DecodeFields(reader);
                     case "team_folder_create":
@@ -53433,6 +53463,77 @@ namespace Dropbox.Api.TeamLog
                 protected override SsoRemoveLogoutUrl Create()
                 {
                     return SsoRemoveLogoutUrl.Instance;
+                }
+
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>(team_folders) Retrieved file from frozen folder</para>
+        /// </summary>
+        public sealed class RetrieveFrozenFile : EventTypeArg
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<RetrieveFrozenFile> Encoder = new RetrieveFrozenFileEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<RetrieveFrozenFile> Decoder = new RetrieveFrozenFileDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="RetrieveFrozenFile" />
+            /// class.</para>
+            /// </summary>
+            private RetrieveFrozenFile()
+            {
+            }
+
+            /// <summary>
+            /// <para>A singleton instance of RetrieveFrozenFile</para>
+            /// </summary>
+            public static readonly RetrieveFrozenFile Instance = new RetrieveFrozenFile();
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="RetrieveFrozenFile" />.</para>
+            /// </summary>
+            private class RetrieveFrozenFileEncoder : enc.StructEncoder<RetrieveFrozenFile>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(RetrieveFrozenFile value, enc.IJsonWriter writer)
+                {
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="RetrieveFrozenFile" />.</para>
+            /// </summary>
+            private class RetrieveFrozenFileDecoder : enc.StructDecoder<RetrieveFrozenFile>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="RetrieveFrozenFile"
+                /// />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override RetrieveFrozenFile Create()
+                {
+                    return RetrieveFrozenFile.Instance;
                 }
 
             }
