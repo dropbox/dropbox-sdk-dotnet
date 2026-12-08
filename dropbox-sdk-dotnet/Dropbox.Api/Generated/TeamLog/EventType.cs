@@ -10839,6 +10839,28 @@ namespace Dropbox.Api.TeamLog
         }
 
         /// <summary>
+        /// <para>Gets a value indicating whether this instance is FreezeTeamFolder</para>
+        /// </summary>
+        public bool IsFreezeTeamFolder
+        {
+            get
+            {
+                return this is FreezeTeamFolder;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a FreezeTeamFolder, or <c>null</c>.</para>
+        /// </summary>
+        public FreezeTeamFolder AsFreezeTeamFolder
+        {
+            get
+            {
+                return this as FreezeTeamFolder;
+            }
+        }
+
+        /// <summary>
         /// <para>Gets a value indicating whether this instance is RetrieveFrozenFile</para>
         /// </summary>
         public bool IsRetrieveFrozenFile
@@ -17717,6 +17739,12 @@ namespace Dropbox.Api.TeamLog
                     SsoRemoveLogoutUrl.Encoder.EncodeFields((SsoRemoveLogoutUrl)value, writer);
                     return;
                 }
+                if (value is FreezeTeamFolder)
+                {
+                    WriteProperty(".tag", "freeze_team_folder", writer, enc.StringEncoder.Instance);
+                    FreezeTeamFolder.Encoder.EncodeFields((FreezeTeamFolder)value, writer);
+                    return;
+                }
                 if (value is RetrieveFrozenFile)
                 {
                     WriteProperty(".tag", "retrieve_frozen_file", writer, enc.StringEncoder.Instance);
@@ -19737,6 +19765,8 @@ namespace Dropbox.Api.TeamLog
                         return SsoRemoveLoginUrl.Decoder.DecodeFields(reader);
                     case "sso_remove_logout_url":
                         return SsoRemoveLogoutUrl.Decoder.DecodeFields(reader);
+                    case "freeze_team_folder":
+                        return FreezeTeamFolder.Decoder.DecodeFields(reader);
                     case "retrieve_frozen_file":
                         return RetrieveFrozenFile.Decoder.DecodeFields(reader);
                     case "team_folder_change_status":
@@ -62786,6 +62816,95 @@ namespace Dropbox.Api.TeamLog
                 public override SsoRemoveLogoutUrl DecodeFields(enc.IJsonReader reader)
                 {
                     return new SsoRemoveLogoutUrl(global::Dropbox.Api.TeamLog.SsoRemoveLogoutUrlType.Decoder.DecodeFields(reader));
+                }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>(team_folders) Froze team folder</para>
+        /// </summary>
+        public sealed class FreezeTeamFolder : EventType
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<FreezeTeamFolder> Encoder = new FreezeTeamFolderEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<FreezeTeamFolder> Decoder = new FreezeTeamFolderDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="FreezeTeamFolder" />
+            /// class.</para>
+            /// </summary>
+            /// <param name="value">The value</param>
+            public FreezeTeamFolder(FreezeTeamFolderType value)
+            {
+                this.Value = value;
+            }
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="FreezeTeamFolder" />
+            /// class.</para>
+            /// </summary>
+            private FreezeTeamFolder()
+            {
+            }
+
+            /// <summary>
+            /// <para>Gets the value of this instance.</para>
+            /// </summary>
+            public FreezeTeamFolderType Value { get; private set; }
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="FreezeTeamFolder" />.</para>
+            /// </summary>
+            private class FreezeTeamFolderEncoder : enc.StructEncoder<FreezeTeamFolder>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(FreezeTeamFolder value, enc.IJsonWriter writer)
+                {
+                    WriteProperty("freeze_team_folder", value.Value, writer, global::Dropbox.Api.TeamLog.FreezeTeamFolderType.Encoder);
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="FreezeTeamFolder" />.</para>
+            /// </summary>
+            private class FreezeTeamFolderDecoder : enc.StructDecoder<FreezeTeamFolder>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="FreezeTeamFolder" />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override FreezeTeamFolder Create()
+                {
+                    return new FreezeTeamFolder();
+                }
+
+                /// <summary>
+                /// <para>Decode fields without ensuring start and end object.</para>
+                /// </summary>
+                /// <param name="reader">The json reader.</param>
+                /// <returns>The decoded object.</returns>
+                public override FreezeTeamFolder DecodeFields(enc.IJsonReader reader)
+                {
+                    return new FreezeTeamFolder(global::Dropbox.Api.TeamLog.FreezeTeamFolderType.Decoder.DecodeFields(reader));
                 }
             }
 
