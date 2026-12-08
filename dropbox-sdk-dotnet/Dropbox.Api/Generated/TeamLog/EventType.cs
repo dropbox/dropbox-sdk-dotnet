@@ -6757,6 +6757,78 @@ namespace Dropbox.Api.TeamLog
 
         /// <summary>
         /// <para>Gets a value indicating whether this instance is
+        /// ProtectTrustedCollaboratorsListCreated</para>
+        /// </summary>
+        public bool IsProtectTrustedCollaboratorsListCreated
+        {
+            get
+            {
+                return this is ProtectTrustedCollaboratorsListCreated;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a ProtectTrustedCollaboratorsListCreated, or
+        /// <c>null</c>.</para>
+        /// </summary>
+        public ProtectTrustedCollaboratorsListCreated AsProtectTrustedCollaboratorsListCreated
+        {
+            get
+            {
+                return this as ProtectTrustedCollaboratorsListCreated;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets a value indicating whether this instance is
+        /// ProtectTrustedCollaboratorsListDeleted</para>
+        /// </summary>
+        public bool IsProtectTrustedCollaboratorsListDeleted
+        {
+            get
+            {
+                return this is ProtectTrustedCollaboratorsListDeleted;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a ProtectTrustedCollaboratorsListDeleted, or
+        /// <c>null</c>.</para>
+        /// </summary>
+        public ProtectTrustedCollaboratorsListDeleted AsProtectTrustedCollaboratorsListDeleted
+        {
+            get
+            {
+                return this as ProtectTrustedCollaboratorsListDeleted;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets a value indicating whether this instance is
+        /// ProtectTrustedCollaboratorsListModified</para>
+        /// </summary>
+        public bool IsProtectTrustedCollaboratorsListModified
+        {
+            get
+            {
+                return this is ProtectTrustedCollaboratorsListModified;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a ProtectTrustedCollaboratorsListModified, or
+        /// <c>null</c>.</para>
+        /// </summary>
+        public ProtectTrustedCollaboratorsListModified AsProtectTrustedCollaboratorsListModified
+        {
+            get
+            {
+                return this as ProtectTrustedCollaboratorsListModified;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets a value indicating whether this instance is
         /// ClassificationCreateReport</para>
         /// </summary>
         public bool IsClassificationCreateReport
@@ -16571,6 +16643,24 @@ namespace Dropbox.Api.TeamLog
                     ProtectReportView.Encoder.EncodeFields((ProtectReportView)value, writer);
                     return;
                 }
+                if (value is ProtectTrustedCollaboratorsListCreated)
+                {
+                    WriteProperty(".tag", "protect_trusted_collaborators_list_created", writer, enc.StringEncoder.Instance);
+                    ProtectTrustedCollaboratorsListCreated.Encoder.EncodeFields((ProtectTrustedCollaboratorsListCreated)value, writer);
+                    return;
+                }
+                if (value is ProtectTrustedCollaboratorsListDeleted)
+                {
+                    WriteProperty(".tag", "protect_trusted_collaborators_list_deleted", writer, enc.StringEncoder.Instance);
+                    ProtectTrustedCollaboratorsListDeleted.Encoder.EncodeFields((ProtectTrustedCollaboratorsListDeleted)value, writer);
+                    return;
+                }
+                if (value is ProtectTrustedCollaboratorsListModified)
+                {
+                    WriteProperty(".tag", "protect_trusted_collaborators_list_modified", writer, enc.StringEncoder.Instance);
+                    ProtectTrustedCollaboratorsListModified.Encoder.EncodeFields((ProtectTrustedCollaboratorsListModified)value, writer);
+                    return;
+                }
                 if (value is ClassificationCreateReport)
                 {
                     WriteProperty(".tag", "classification_create_report", writer, enc.StringEncoder.Instance);
@@ -19289,6 +19379,12 @@ namespace Dropbox.Api.TeamLog
                         return ProtectPolicyUpdated.Decoder.DecodeFields(reader);
                     case "protect_report_view":
                         return ProtectReportView.Decoder.DecodeFields(reader);
+                    case "protect_trusted_collaborators_list_created":
+                        return ProtectTrustedCollaboratorsListCreated.Decoder.DecodeFields(reader);
+                    case "protect_trusted_collaborators_list_deleted":
+                        return ProtectTrustedCollaboratorsListDeleted.Decoder.DecodeFields(reader);
+                    case "protect_trusted_collaborators_list_modified":
+                        return ProtectTrustedCollaboratorsListModified.Decoder.DecodeFields(reader);
                     case "classification_create_report":
                         return ClassificationCreateReport.Decoder.DecodeFields(reader);
                     case "classification_create_report_fail":
@@ -46573,6 +46669,282 @@ namespace Dropbox.Api.TeamLog
                 public override ProtectReportView DecodeFields(enc.IJsonReader reader)
                 {
                     return new ProtectReportView(global::Dropbox.Api.TeamLog.ProtectReportViewType.Decoder.DecodeFields(reader));
+                }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>(protect) Created a Dropbox Protect trusted collaborators list</para>
+        /// </summary>
+        public sealed class ProtectTrustedCollaboratorsListCreated : EventType
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<ProtectTrustedCollaboratorsListCreated> Encoder = new ProtectTrustedCollaboratorsListCreatedEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<ProtectTrustedCollaboratorsListCreated> Decoder = new ProtectTrustedCollaboratorsListCreatedDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see
+            /// cref="ProtectTrustedCollaboratorsListCreated" /> class.</para>
+            /// </summary>
+            /// <param name="value">The value</param>
+            public ProtectTrustedCollaboratorsListCreated(ProtectTrustedCollaboratorsListCreatedType value)
+            {
+                this.Value = value;
+            }
+            /// <summary>
+            /// <para>Initializes a new instance of the <see
+            /// cref="ProtectTrustedCollaboratorsListCreated" /> class.</para>
+            /// </summary>
+            private ProtectTrustedCollaboratorsListCreated()
+            {
+            }
+
+            /// <summary>
+            /// <para>Gets the value of this instance.</para>
+            /// </summary>
+            public ProtectTrustedCollaboratorsListCreatedType Value { get; private set; }
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="ProtectTrustedCollaboratorsListCreated"
+            /// />.</para>
+            /// </summary>
+            private class ProtectTrustedCollaboratorsListCreatedEncoder : enc.StructEncoder<ProtectTrustedCollaboratorsListCreated>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(ProtectTrustedCollaboratorsListCreated value, enc.IJsonWriter writer)
+                {
+                    WriteProperty("protect_trusted_collaborators_list_created", value.Value, writer, global::Dropbox.Api.TeamLog.ProtectTrustedCollaboratorsListCreatedType.Encoder);
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="ProtectTrustedCollaboratorsListCreated"
+            /// />.</para>
+            /// </summary>
+            private class ProtectTrustedCollaboratorsListCreatedDecoder : enc.StructDecoder<ProtectTrustedCollaboratorsListCreated>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see
+                /// cref="ProtectTrustedCollaboratorsListCreated" />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override ProtectTrustedCollaboratorsListCreated Create()
+                {
+                    return new ProtectTrustedCollaboratorsListCreated();
+                }
+
+                /// <summary>
+                /// <para>Decode fields without ensuring start and end object.</para>
+                /// </summary>
+                /// <param name="reader">The json reader.</param>
+                /// <returns>The decoded object.</returns>
+                public override ProtectTrustedCollaboratorsListCreated DecodeFields(enc.IJsonReader reader)
+                {
+                    return new ProtectTrustedCollaboratorsListCreated(global::Dropbox.Api.TeamLog.ProtectTrustedCollaboratorsListCreatedType.Decoder.DecodeFields(reader));
+                }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>(protect) Deleted a Dropbox Protect trusted collaborators list</para>
+        /// </summary>
+        public sealed class ProtectTrustedCollaboratorsListDeleted : EventType
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<ProtectTrustedCollaboratorsListDeleted> Encoder = new ProtectTrustedCollaboratorsListDeletedEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<ProtectTrustedCollaboratorsListDeleted> Decoder = new ProtectTrustedCollaboratorsListDeletedDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see
+            /// cref="ProtectTrustedCollaboratorsListDeleted" /> class.</para>
+            /// </summary>
+            /// <param name="value">The value</param>
+            public ProtectTrustedCollaboratorsListDeleted(ProtectTrustedCollaboratorsListDeletedType value)
+            {
+                this.Value = value;
+            }
+            /// <summary>
+            /// <para>Initializes a new instance of the <see
+            /// cref="ProtectTrustedCollaboratorsListDeleted" /> class.</para>
+            /// </summary>
+            private ProtectTrustedCollaboratorsListDeleted()
+            {
+            }
+
+            /// <summary>
+            /// <para>Gets the value of this instance.</para>
+            /// </summary>
+            public ProtectTrustedCollaboratorsListDeletedType Value { get; private set; }
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="ProtectTrustedCollaboratorsListDeleted"
+            /// />.</para>
+            /// </summary>
+            private class ProtectTrustedCollaboratorsListDeletedEncoder : enc.StructEncoder<ProtectTrustedCollaboratorsListDeleted>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(ProtectTrustedCollaboratorsListDeleted value, enc.IJsonWriter writer)
+                {
+                    WriteProperty("protect_trusted_collaborators_list_deleted", value.Value, writer, global::Dropbox.Api.TeamLog.ProtectTrustedCollaboratorsListDeletedType.Encoder);
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="ProtectTrustedCollaboratorsListDeleted"
+            /// />.</para>
+            /// </summary>
+            private class ProtectTrustedCollaboratorsListDeletedDecoder : enc.StructDecoder<ProtectTrustedCollaboratorsListDeleted>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see
+                /// cref="ProtectTrustedCollaboratorsListDeleted" />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override ProtectTrustedCollaboratorsListDeleted Create()
+                {
+                    return new ProtectTrustedCollaboratorsListDeleted();
+                }
+
+                /// <summary>
+                /// <para>Decode fields without ensuring start and end object.</para>
+                /// </summary>
+                /// <param name="reader">The json reader.</param>
+                /// <returns>The decoded object.</returns>
+                public override ProtectTrustedCollaboratorsListDeleted DecodeFields(enc.IJsonReader reader)
+                {
+                    return new ProtectTrustedCollaboratorsListDeleted(global::Dropbox.Api.TeamLog.ProtectTrustedCollaboratorsListDeletedType.Decoder.DecodeFields(reader));
+                }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>(protect) Modified a Dropbox Protect trusted collaborators list</para>
+        /// </summary>
+        public sealed class ProtectTrustedCollaboratorsListModified : EventType
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<ProtectTrustedCollaboratorsListModified> Encoder = new ProtectTrustedCollaboratorsListModifiedEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<ProtectTrustedCollaboratorsListModified> Decoder = new ProtectTrustedCollaboratorsListModifiedDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see
+            /// cref="ProtectTrustedCollaboratorsListModified" /> class.</para>
+            /// </summary>
+            /// <param name="value">The value</param>
+            public ProtectTrustedCollaboratorsListModified(ProtectTrustedCollaboratorsListModifiedType value)
+            {
+                this.Value = value;
+            }
+            /// <summary>
+            /// <para>Initializes a new instance of the <see
+            /// cref="ProtectTrustedCollaboratorsListModified" /> class.</para>
+            /// </summary>
+            private ProtectTrustedCollaboratorsListModified()
+            {
+            }
+
+            /// <summary>
+            /// <para>Gets the value of this instance.</para>
+            /// </summary>
+            public ProtectTrustedCollaboratorsListModifiedType Value { get; private set; }
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="ProtectTrustedCollaboratorsListModified"
+            /// />.</para>
+            /// </summary>
+            private class ProtectTrustedCollaboratorsListModifiedEncoder : enc.StructEncoder<ProtectTrustedCollaboratorsListModified>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(ProtectTrustedCollaboratorsListModified value, enc.IJsonWriter writer)
+                {
+                    WriteProperty("protect_trusted_collaborators_list_modified", value.Value, writer, global::Dropbox.Api.TeamLog.ProtectTrustedCollaboratorsListModifiedType.Encoder);
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="ProtectTrustedCollaboratorsListModified"
+            /// />.</para>
+            /// </summary>
+            private class ProtectTrustedCollaboratorsListModifiedDecoder : enc.StructDecoder<ProtectTrustedCollaboratorsListModified>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see
+                /// cref="ProtectTrustedCollaboratorsListModified" />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override ProtectTrustedCollaboratorsListModified Create()
+                {
+                    return new ProtectTrustedCollaboratorsListModified();
+                }
+
+                /// <summary>
+                /// <para>Decode fields without ensuring start and end object.</para>
+                /// </summary>
+                /// <param name="reader">The json reader.</param>
+                /// <returns>The decoded object.</returns>
+                public override ProtectTrustedCollaboratorsListModified DecodeFields(enc.IJsonReader reader)
+                {
+                    return new ProtectTrustedCollaboratorsListModified(global::Dropbox.Api.TeamLog.ProtectTrustedCollaboratorsListModifiedType.Decoder.DecodeFields(reader));
                 }
             }
 
