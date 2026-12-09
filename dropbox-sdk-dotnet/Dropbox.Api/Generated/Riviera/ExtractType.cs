@@ -271,8 +271,9 @@ namespace Dropbox.Api.Riviera
 
         /// <summary>
         /// <para>Convert a document to markdown, preserving structure such as headings, lists,
-        /// and tables. Supported formats: .binder, .docx, .html, .paper, .papert, .pptx,
-        /// .xlsx, .gsheet, .ods, .pdf. At most 50 MB.</para>
+        /// and tables. Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg,
+        /// .jpg, .paper, .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip.
+        /// At most 50 MB.</para>
         /// </summary>
         public sealed class Markdown : ExtractType
         {
