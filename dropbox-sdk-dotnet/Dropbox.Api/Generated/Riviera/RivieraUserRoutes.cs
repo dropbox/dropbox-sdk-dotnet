@@ -582,8 +582,9 @@ namespace Dropbox.Api.Riviera.Routes
         /// `extract_type` set to <see cref="Dropbox.Api.Riviera.ExtractType.Markdown" />
         /// instead, which takes the same options. This route will be turned off by December
         /// 31, 2026. Asynchronous document-to-markdown conversion for supported file formats.
-        /// Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx, .gsheet,
-        /// .ods, .pdf. Files in other formats fail with <see
+        /// Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg, .paper,
+        /// .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. Files in other
+        /// formats fail with <see
         /// cref="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError" />. Size limit:
         /// the source file must be at most 50 MB. Larger files fail with <see
         /// cref="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError" />. The markdown
@@ -627,8 +628,9 @@ namespace Dropbox.Api.Riviera.Routes
         /// `extract_type` set to <see cref="Dropbox.Api.Riviera.ExtractType.Markdown" />
         /// instead, which takes the same options. This route will be turned off by December
         /// 31, 2026. Asynchronous document-to-markdown conversion for supported file formats.
-        /// Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx, .gsheet,
-        /// .ods, .pdf. Files in other formats fail with <see
+        /// Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg, .paper,
+        /// .papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. Files in other
+        /// formats fail with <see
         /// cref="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError" />. Size limit:
         /// the source file must be at most 50 MB. Larger files fail with <see
         /// cref="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError" />. The markdown
