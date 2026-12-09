@@ -4039,8 +4039,9 @@ processing the request; This will contain a <a class="xref" href="Dropbox.Api.As
 `extract_type` set to <a class="xref" href="Dropbox.Api.Riviera.ExtractType.Markdown.html">ExtractType.Markdown</a>
 instead, which takes the same options. This route will be turned off by December
 31, 2026. Asynchronous document-to-markdown conversion for supported file formats.
-Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx, .gsheet,
-.ods, .pdf. Files in other formats fail with <a class="xref" href="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError.html">MarkdownConversionApiV2Error.UserError</a>. Size limit:
+Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg, .paper,
+.papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. Files in other
+formats fail with <a class="xref" href="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError.html">MarkdownConversionApiV2Error.UserError</a>. Size limit:
 the source file must be at most 50 MB. Larger files fail with <a class="xref" href="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError.html">MarkdownConversionApiV2Error.UserError</a>. The markdown
 is not returned by this route. Poll <a class="xref" href="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.html#Dropbox_Api_Riviera_Routes_RivieraAppRoutes_GetMarkdownAsyncCheckAsync_Dropbox_Api_Async_PollArg_">GetMarkdownAsyncCheckAsync(PollArg)</a>
 <a class="xref" href="Dropbox.Api.Riviera.Routes.RivieraUserRoutes.html#Dropbox_Api_Riviera_Routes_RivieraUserRoutes_GetMarkdownAsyncCheckAsync_Dropbox_Api_Async_PollArg_">GetMarkdownAsyncCheckAsync(PollArg)</a> with the returned async job ID until it reports <a class="xref" href="Dropbox.Api.Riviera.GetMarkdownAsyncCheckResult.Complete.html">GetMarkdownAsyncCheckResult.Complete</a> or <a class="xref" href="Dropbox.Api.Riviera.GetMarkdownAsyncCheckResult.Failed.html">GetMarkdownAsyncCheckResult.Failed</a>.</p>
@@ -4113,8 +4114,9 @@ parameter contains the response from the server.</p>
 `extract_type` set to <a class="xref" href="Dropbox.Api.Riviera.ExtractType.Markdown.html">ExtractType.Markdown</a>
 instead, which takes the same options. This route will be turned off by December
 31, 2026. Asynchronous document-to-markdown conversion for supported file formats.
-Supported formats: .binder, .docx, .html, .paper, .papert, .pptx, .xlsx, .gsheet,
-.ods, .pdf. Files in other formats fail with <a class="xref" href="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError.html">MarkdownConversionApiV2Error.UserError</a>. Size limit:
+Supported formats: .binder, .csv, .docx, .eml, .htm, .html, .jpeg, .jpg, .paper,
+.papert, .png, .pptx, .tif, .tiff, .xlsx, .gsheet, .ods, .pdf, .zip. Files in other
+formats fail with <a class="xref" href="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError.html">MarkdownConversionApiV2Error.UserError</a>. Size limit:
 the source file must be at most 50 MB. Larger files fail with <a class="xref" href="Dropbox.Api.Riviera.MarkdownConversionApiV2Error.UserError.html">MarkdownConversionApiV2Error.UserError</a>. The markdown
 is not returned by this route. Poll <a class="xref" href="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.html#Dropbox_Api_Riviera_Routes_RivieraAppRoutes_GetMarkdownAsyncCheckAsync_Dropbox_Api_Async_PollArg_">GetMarkdownAsyncCheckAsync(PollArg)</a>
 <a class="xref" href="Dropbox.Api.Riviera.Routes.RivieraUserRoutes.html#Dropbox_Api_Riviera_Routes_RivieraUserRoutes_GetMarkdownAsyncCheckAsync_Dropbox_Api_Async_PollArg_">GetMarkdownAsyncCheckAsync(PollArg)</a> with the returned async job ID until it reports <a class="xref" href="Dropbox.Api.Riviera.GetMarkdownAsyncCheckResult.Complete.html">GetMarkdownAsyncCheckResult.Complete</a> or <a class="xref" href="Dropbox.Api.Riviera.GetMarkdownAsyncCheckResult.Failed.html">GetMarkdownAsyncCheckResult.Failed</a>.</p>
