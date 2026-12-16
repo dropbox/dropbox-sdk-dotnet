@@ -300,13 +300,13 @@ send requests.</p>
     <a href="https://github.com/dropbox/dropbox-sdk-dotnet/blob/main/dropbox-sdk-dotnet/Dropbox.Api/Generated/Riviera/RivieraAppRoutes.cs">View Source</a>
   </span>
   <a id="Dropbox_Api_Riviera_Routes_RivieraAppRoutes_BeginExtractAsync_" data-uid="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.BeginExtractAsync*"></a>
-  <h4 id="Dropbox_Api_Riviera_Routes_RivieraAppRoutes_BeginExtractAsync_Dropbox_Api_Riviera_ExtractType_Dropbox_Api_Riviera_FileIdOrUrl_System_AsyncCallback_System_Object_" data-uid="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.BeginExtractAsync(Dropbox.Api.Riviera.ExtractType,Dropbox.Api.Riviera.FileIdOrUrl,System.AsyncCallback,System.Object)">BeginExtractAsync(ExtractType, FileIdOrUrl, AsyncCallback, object)</h4>
+  <h4 id="Dropbox_Api_Riviera_Routes_RivieraAppRoutes_BeginExtractAsync_Dropbox_Api_Riviera_ExtractType_Dropbox_Api_Riviera_FileIdOrUrl_System_String_System_AsyncCallback_System_Object_" data-uid="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.BeginExtractAsync(Dropbox.Api.Riviera.ExtractType,Dropbox.Api.Riviera.FileIdOrUrl,System.String,System.AsyncCallback,System.Object)">BeginExtractAsync(ExtractType, FileIdOrUrl, string, AsyncCallback, object)</h4>
   <div class="markdown level1 summary"><p>Begins an asynchronous send to the extract async route.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public IAsyncResult BeginExtractAsync(ExtractType extractType, FileIdOrUrl fileIdOrUrl = null, AsyncCallback callback = null, object callbackState = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public IAsyncResult BeginExtractAsync(ExtractType extractType, FileIdOrUrl fileIdOrUrl = null, string urlFileType = &quot;&quot;, AsyncCallback callback = null, object callbackState = null)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -331,6 +331,18 @@ Required.</p>
         <td><p>Identifier of the source file. Callers must set exactly
 one of the <code>FileIdOrUrl</code> variants. The file must be in a format the requested
 <code>extract_type</code> supports; see <code>ExtractType</code> for the per-type lists.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">urlFileType</span></td>
+        <td><p>The file type of an external <code>url</code> source, as a file
+extension without the dot, such as &quot;pdf&quot; or &quot;mp3&quot;. An external URL is otherwise
+typed by the extension at the end of its path, so set this when the path has none,
+as with an object key like &quot;raw/0001&quot;. When set, it is used instead of the path's
+extension, and it must be a type the requested <code>extract_type</code> supports. Dropbox
+files and shared links are typed by their file name, so it is not used for
+them.</p>
 </td>
       </tr>
       <tr>
@@ -3547,7 +3559,7 @@ parameter contains the response from the server.</p>
     <a href="https://github.com/dropbox/dropbox-sdk-dotnet/blob/main/dropbox-sdk-dotnet/Dropbox.Api/Generated/Riviera/RivieraAppRoutes.cs">View Source</a>
   </span>
   <a id="Dropbox_Api_Riviera_Routes_RivieraAppRoutes_ExtractAsyncAsync_" data-uid="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.ExtractAsyncAsync*"></a>
-  <h4 id="Dropbox_Api_Riviera_Routes_RivieraAppRoutes_ExtractAsyncAsync_Dropbox_Api_Riviera_ExtractType_Dropbox_Api_Riviera_FileIdOrUrl_" data-uid="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.ExtractAsyncAsync(Dropbox.Api.Riviera.ExtractType,Dropbox.Api.Riviera.FileIdOrUrl)">ExtractAsyncAsync(ExtractType, FileIdOrUrl)</h4>
+  <h4 id="Dropbox_Api_Riviera_Routes_RivieraAppRoutes_ExtractAsyncAsync_Dropbox_Api_Riviera_ExtractType_Dropbox_Api_Riviera_FileIdOrUrl_System_String_" data-uid="Dropbox.Api.Riviera.Routes.RivieraAppRoutes.ExtractAsyncAsync(Dropbox.Api.Riviera.ExtractType,Dropbox.Api.Riviera.FileIdOrUrl,System.String)">ExtractAsyncAsync(ExtractType, FileIdOrUrl, string)</h4>
   <div class="markdown level1 summary"><p>Asynchronous content extraction from a single file. One route covers every
 Riviera extraction. Name the source file in `file_id_or_url`, and say what to
 extract in `extract_type`, whose variant carries that extraction's options: -
@@ -3566,7 +3578,7 @@ requested `extract_type`.</p>
   <div class="markdown level1 conceptual"></div>
   <h5 class="declaration">Declaration</h5>
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public Task&lt;LaunchResultBase&gt; ExtractAsyncAsync(ExtractType extractType, FileIdOrUrl fileIdOrUrl = null)</code></pre>
+    <pre><code class="lang-csharp hljs">public Task&lt;LaunchResultBase&gt; ExtractAsyncAsync(ExtractType extractType, FileIdOrUrl fileIdOrUrl = null, string urlFileType = &quot;&quot;)</code></pre>
   </div>
   <h5 class="parameters">Parameters</h5>
   <table class="table table-bordered table-condensed">
@@ -3591,6 +3603,18 @@ Required.</p>
         <td><p>Identifier of the source file. Callers must set exactly
 one of the <code>FileIdOrUrl</code> variants. The file must be in a format the requested
 <code>extract_type</code> supports; see <code>ExtractType</code> for the per-type lists.</p>
+</td>
+      </tr>
+      <tr>
+        <td><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></td>
+        <td><span class="parametername">urlFileType</span></td>
+        <td><p>The file type of an external <code>url</code> source, as a file
+extension without the dot, such as &quot;pdf&quot; or &quot;mp3&quot;. An external URL is otherwise
+typed by the extension at the end of its path, so set this when the path has none,
+as with an object key like &quot;raw/0001&quot;. When set, it is used instead of the path's
+extension, and it must be a type the requested <code>extract_type</code> supports. Dropbox
+files and shared links are typed by their file name, so it is not used for
+them.</p>
 </td>
       </tr>
     </tbody>

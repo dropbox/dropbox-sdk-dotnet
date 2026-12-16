@@ -311,7 +311,8 @@ They therefore require an authenticated user context; requests made with app aut
 alone are rejected. Password-protected links and links with downloads disabled are
 rejected as well. - Other URLs are fetched by Dropbox's servers, so they must be
 reachable from the public internet -- not only from the calling application's
-network -- and must point at a supported file extension.</p>
+network -- and must point at a supported file extension. `extract_async` also takes
+the file type separately, for a URL whose path has no extension.</p>
 </section>
       <h4><a class="xref" href="Dropbox.Api.Riviera.GetKeyframesArgs.html">GetKeyframesArgs</a></h4>
       <section><p>Arguments for the asynchronous `get_keyframes_async` route. Exactly one of

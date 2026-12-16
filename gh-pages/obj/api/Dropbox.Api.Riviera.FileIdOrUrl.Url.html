@@ -9,7 +9,7 @@
       <meta name="viewport" content="width=device-width">
       <meta name="title" content="Class FileIdOrUrl.Url | Dropbox .NET SDK API Reference ">
     
-    <meta name="description" content="Either a Dropbox shared link (www.dropbox.com) or an internet-accessible URL pointing to a supported file. - Dropbox shared links are resolved internally using the caller&#39;s authenticated identity and the link&#39;s visibility / download settings. They therefore require an authenticated user context; requests made with app auth alone are rejected. Password-protected links and links with downloads disabled are rejected as well. - Other URLs are fetched by Dropbox&#39;s servers, so they must be reachable from the public internet -- not only from the calling application&#39;s network -- and must point at a supported file extension.">
+    <meta name="description" content="Either a Dropbox shared link (www.dropbox.com) or an internet-accessible URL pointing to a supported file. - Dropbox shared links are resolved internally using the caller&#39;s authenticated identity and the link&#39;s visibility / download settings. They therefore require an authenticated user context; requests made with app auth alone are rejected. Password-protected links and links with downloads disabled are rejected as well. - Other URLs are fetched by Dropbox&#39;s servers, so they must be reachable from the public internet -- not only from the calling application&#39;s network -- and must point at a supported file extension. `extract_async` also takes the file type separately, for a URL whose path has no extension.">
       <link rel="shortcut icon" href="../../../favicon.ico">
       <link rel="stylesheet" href="../../../styles/docfx.vendor.min.css">
       <link rel="stylesheet" href="../../../styles/docfx.css">
@@ -78,7 +78,8 @@ They therefore require an authenticated user context; requests made with app aut
 alone are rejected. Password-protected links and links with downloads disabled are
 rejected as well. - Other URLs are fetched by Dropbox's servers, so they must be
 reachable from the public internet -- not only from the calling application's
-network -- and must point at a supported file extension.</p>
+network -- and must point at a supported file extension. `extract_async` also takes
+the file type separately, for a URL whose path has no extension.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
   <div class="inheritance">
