@@ -190,13 +190,22 @@ namespace Dropbox.Api.Riviera.Routes
         /// <param name="fileIdOrUrl">Identifier of the source file. Callers must set exactly
         /// one of the `FileIdOrUrl` variants. The file must be in a format the requested
         /// `extract_type` supports; see `ExtractType` for the per-type lists.</param>
+        /// <param name="urlFileType">The file type of an external `url` source, as a file
+        /// extension without the dot, such as "pdf" or "mp3". An external URL is otherwise
+        /// typed by the extension at the end of its path, so set this when the path has none,
+        /// as with an object key like "raw/0001". When set, it is used instead of the path's
+        /// extension, and it must be a type the requested `extract_type` supports. Dropbox
+        /// files and shared links are typed by their file name, so it is not used for
+        /// them.</param>
         /// <returns>The task that represents the asynchronous send operation. The TResult
         /// parameter contains the response from the server.</returns>
         public t.Task<global::Dropbox.Api.Async.LaunchResultBase> ExtractAsyncAsync(ExtractType extractType,
-                                                                                    FileIdOrUrl fileIdOrUrl = null)
+                                                                                    FileIdOrUrl fileIdOrUrl = null,
+                                                                                    string urlFileType = "")
         {
             var extractArgs = new ExtractArgs(extractType,
-                                              fileIdOrUrl);
+                                              fileIdOrUrl,
+                                              urlFileType);
 
             return this.ExtractAsyncAsync(extractArgs);
         }
@@ -209,6 +218,13 @@ namespace Dropbox.Api.Riviera.Routes
         /// <param name="fileIdOrUrl">Identifier of the source file. Callers must set exactly
         /// one of the `FileIdOrUrl` variants. The file must be in a format the requested
         /// `extract_type` supports; see `ExtractType` for the per-type lists.</param>
+        /// <param name="urlFileType">The file type of an external `url` source, as a file
+        /// extension without the dot, such as "pdf" or "mp3". An external URL is otherwise
+        /// typed by the extension at the end of its path, so set this when the path has none,
+        /// as with an object key like "raw/0001". When set, it is used instead of the path's
+        /// extension, and it must be a type the requested `extract_type` supports. Dropbox
+        /// files and shared links are typed by their file name, so it is not used for
+        /// them.</param>
         /// <param name="callback">The method to be called when the asynchronous send is
         /// completed.</param>
         /// <param name="callbackState">A user provided object that distinguished this send
@@ -216,11 +232,13 @@ namespace Dropbox.Api.Riviera.Routes
         /// <returns>An object that represents the asynchronous send request.</returns>
         public sys.IAsyncResult BeginExtractAsync(ExtractType extractType,
                                                   FileIdOrUrl fileIdOrUrl = null,
+                                                  string urlFileType = "",
                                                   sys.AsyncCallback callback = null,
                                                   object callbackState = null)
         {
             var extractArgs = new ExtractArgs(extractType,
-                                              fileIdOrUrl);
+                                              fileIdOrUrl,
+                                              urlFileType);
 
             return this.BeginExtractAsync(extractArgs, callback, callbackState);
         }

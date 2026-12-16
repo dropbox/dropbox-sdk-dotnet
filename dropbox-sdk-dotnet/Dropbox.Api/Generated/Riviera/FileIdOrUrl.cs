@@ -311,7 +311,8 @@ namespace Dropbox.Api.Riviera
         /// alone are rejected. Password-protected links and links with downloads disabled are
         /// rejected as well. - Other URLs are fetched by Dropbox's servers, so they must be
         /// reachable from the public internet -- not only from the calling application's
-        /// network -- and must point at a supported file extension.</para>
+        /// network -- and must point at a supported file extension. `extract_async` also takes
+        /// the file type separately, for a URL whose path has no extension.</para>
         /// </summary>
         public sealed class Url : FileIdOrUrl
         {
