@@ -37,16 +37,38 @@ namespace Dropbox.Api.Riviera
         /// <param name="fileIdOrUrl">Identifier of the source file. Callers must set exactly
         /// one of the `FileIdOrUrl` variants. The file must be in a format the requested
         /// `extract_type` supports; see `ExtractType` for the per-type lists.</param>
+        /// <param name="urlFileType">The file type of an external `url` source, as a file
+        /// extension without the dot, such as "pdf" or "mp3". An external URL is otherwise
+        /// typed by the extension at the end of its path, so set this when the path has none,
+        /// as with an object key like "raw/0001". When set, it is used instead of the path's
+        /// extension, and it must be a type the requested `extract_type` supports. Dropbox
+        /// files and shared links are typed by their file name, so it is not used for
+        /// them.</param>
         public ExtractArgs(ExtractType extractType,
-                           FileIdOrUrl fileIdOrUrl = null)
+                           FileIdOrUrl fileIdOrUrl = null,
+                           string urlFileType = "")
         {
             if (extractType == null)
             {
                 throw new sys.ArgumentNullException("extractType");
             }
 
+            if (urlFileType == null)
+            {
+                throw new sys.ArgumentNullException("urlFileType");
+            }
+            if (urlFileType.Length > 16)
+            {
+                throw new sys.ArgumentOutOfRangeException("urlFileType", "Length should be at most 16");
+            }
+            if (!re.Regex.IsMatch(urlFileType, @"\A(?:^[A-Za-z0-9]*$)\z"))
+            {
+                throw new sys.ArgumentOutOfRangeException("urlFileType", @"Value should match pattern '\A(?:^[A-Za-z0-9]*$)\z'");
+            }
+
             this.ExtractType = extractType;
             this.FileIdOrUrl = fileIdOrUrl;
+            this.UrlFileType = urlFileType;
         }
 
         /// <summary>
@@ -57,6 +79,7 @@ namespace Dropbox.Api.Riviera
         [sys.ComponentModel.EditorBrowsable(sys.ComponentModel.EditorBrowsableState.Never)]
         public ExtractArgs()
         {
+            this.UrlFileType = "";
         }
 
         /// <summary>
@@ -70,6 +93,16 @@ namespace Dropbox.Api.Riviera
         /// supports; see `ExtractType` for the per-type lists.</para>
         /// </summary>
         public FileIdOrUrl FileIdOrUrl { get; protected set; }
+
+        /// <summary>
+        /// <para>The file type of an external `url` source, as a file extension without the
+        /// dot, such as "pdf" or "mp3". An external URL is otherwise typed by the extension at
+        /// the end of its path, so set this when the path has none, as with an object key like
+        /// "raw/0001". When set, it is used instead of the path's extension, and it must be a
+        /// type the requested `extract_type` supports. Dropbox files and shared links are
+        /// typed by their file name, so it is not used for them.</para>
+        /// </summary>
+        public string UrlFileType { get; protected set; }
 
         #region Encoder class
 
@@ -90,6 +123,7 @@ namespace Dropbox.Api.Riviera
                 {
                     WriteProperty("file_id_or_url", value.FileIdOrUrl, writer, global::Dropbox.Api.Riviera.FileIdOrUrl.Encoder);
                 }
+                WriteProperty("url_file_type", value.UrlFileType, writer, enc.StringEncoder.Instance);
             }
         }
 
@@ -127,6 +161,9 @@ namespace Dropbox.Api.Riviera
                         break;
                     case "file_id_or_url":
                         value.FileIdOrUrl = global::Dropbox.Api.Riviera.FileIdOrUrl.Decoder.Decode(reader);
+                        break;
+                    case "url_file_type":
+                        value.UrlFileType = enc.StringDecoder.Instance.Decode(reader);
                         break;
                     default:
                         reader.Skip();
