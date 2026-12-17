@@ -11401,6 +11401,28 @@ namespace Dropbox.Api.TeamLog
         }
 
         /// <summary>
+        /// <para>Gets a value indicating whether this instance is ThawTeamFolderDetails</para>
+        /// </summary>
+        public bool IsThawTeamFolderDetails
+        {
+            get
+            {
+                return this is ThawTeamFolderDetails;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a ThawTeamFolderDetails, or <c>null</c>.</para>
+        /// </summary>
+        public ThawTeamFolderDetails AsThawTeamFolderDetails
+        {
+            get
+            {
+                return this as ThawTeamFolderDetails;
+            }
+        }
+
+        /// <summary>
         /// <para>Gets a value indicating whether this instance is
         /// AccountCaptureChangePolicyDetails</para>
         /// </summary>
@@ -18223,6 +18245,12 @@ namespace Dropbox.Api.TeamLog
                     TeamSelectiveSyncSettingsChangedDetails.Encoder.EncodeFields((TeamSelectiveSyncSettingsChangedDetails)value, writer);
                     return;
                 }
+                if (value is ThawTeamFolderDetails)
+                {
+                    WriteProperty(".tag", "thaw_team_folder_details", writer, enc.StringEncoder.Instance);
+                    ThawTeamFolderDetails.Encoder.EncodeFields((ThawTeamFolderDetails)value, writer);
+                    return;
+                }
                 if (value is AccountCaptureChangePolicyDetails)
                 {
                     WriteProperty(".tag", "account_capture_change_policy_details", writer, enc.StringEncoder.Instance);
@@ -20211,6 +20239,8 @@ namespace Dropbox.Api.TeamLog
                         return TeamFolderSpaceLimitsChangeNotificationTargetDetails.Decoder.DecodeFields(reader);
                     case "team_selective_sync_settings_changed_details":
                         return TeamSelectiveSyncSettingsChangedDetails.Decoder.DecodeFields(reader);
+                    case "thaw_team_folder_details":
+                        return ThawTeamFolderDetails.Decoder.DecodeFields(reader);
                     case "account_capture_change_policy_details":
                         return AccountCaptureChangePolicyDetails.Decoder.DecodeFields(reader);
                     case "admin_email_reminders_changed_details":
@@ -64423,6 +64453,96 @@ namespace Dropbox.Api.TeamLog
                 public override TeamSelectiveSyncSettingsChangedDetails DecodeFields(enc.IJsonReader reader)
                 {
                     return new TeamSelectiveSyncSettingsChangedDetails(global::Dropbox.Api.TeamLog.TeamSelectiveSyncSettingsChangedDetails.Decoder.DecodeFields(reader));
+                }
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>The thaw team folder details object</para>
+        /// </summary>
+        public sealed class ThawTeamFolderDetails : EventDetails
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<ThawTeamFolderDetails> Encoder = new ThawTeamFolderDetailsEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<ThawTeamFolderDetails> Decoder = new ThawTeamFolderDetailsDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="ThawTeamFolderDetails" />
+            /// class.</para>
+            /// </summary>
+            /// <param name="value">The value</param>
+            public ThawTeamFolderDetails(global::Dropbox.Api.TeamLog.ThawTeamFolderDetails value)
+            {
+                this.Value = value;
+            }
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="ThawTeamFolderDetails" />
+            /// class.</para>
+            /// </summary>
+            private ThawTeamFolderDetails()
+            {
+            }
+
+            /// <summary>
+            /// <para>Gets the value of this instance.</para>
+            /// </summary>
+            public global::Dropbox.Api.TeamLog.ThawTeamFolderDetails Value { get; private set; }
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="ThawTeamFolderDetails" />.</para>
+            /// </summary>
+            private class ThawTeamFolderDetailsEncoder : enc.StructEncoder<ThawTeamFolderDetails>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(ThawTeamFolderDetails value, enc.IJsonWriter writer)
+                {
+                    WriteProperty("thaw_team_folder_details", value.Value, writer, global::Dropbox.Api.TeamLog.ThawTeamFolderDetails.Encoder);
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="ThawTeamFolderDetails" />.</para>
+            /// </summary>
+            private class ThawTeamFolderDetailsDecoder : enc.StructDecoder<ThawTeamFolderDetails>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="ThawTeamFolderDetails"
+                /// />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override ThawTeamFolderDetails Create()
+                {
+                    return new ThawTeamFolderDetails();
+                }
+
+                /// <summary>
+                /// <para>Decode fields without ensuring start and end object.</para>
+                /// </summary>
+                /// <param name="reader">The json reader.</param>
+                /// <returns>The decoded object.</returns>
+                public override ThawTeamFolderDetails DecodeFields(enc.IJsonReader reader)
+                {
+                    return new ThawTeamFolderDetails(global::Dropbox.Api.TeamLog.ThawTeamFolderDetails.Decoder.DecodeFields(reader));
                 }
             }
 

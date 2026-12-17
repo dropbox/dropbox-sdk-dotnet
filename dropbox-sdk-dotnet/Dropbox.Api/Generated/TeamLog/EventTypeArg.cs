@@ -11091,6 +11091,28 @@ namespace Dropbox.Api.TeamLog
         }
 
         /// <summary>
+        /// <para>Gets a value indicating whether this instance is ThawTeamFolder</para>
+        /// </summary>
+        public bool IsThawTeamFolder
+        {
+            get
+            {
+                return this is ThawTeamFolder;
+            }
+        }
+
+        /// <summary>
+        /// <para>Gets this instance as a ThawTeamFolder, or <c>null</c>.</para>
+        /// </summary>
+        public ThawTeamFolder AsThawTeamFolder
+        {
+            get
+            {
+                return this as ThawTeamFolder;
+            }
+        }
+
+        /// <summary>
         /// <para>Gets a value indicating whether this instance is
         /// AccountCaptureChangePolicy</para>
         /// </summary>
@@ -17805,6 +17827,12 @@ namespace Dropbox.Api.TeamLog
                     TeamSelectiveSyncSettingsChanged.Encoder.EncodeFields((TeamSelectiveSyncSettingsChanged)value, writer);
                     return;
                 }
+                if (value is ThawTeamFolder)
+                {
+                    WriteProperty(".tag", "thaw_team_folder", writer, enc.StringEncoder.Instance);
+                    ThawTeamFolder.Encoder.EncodeFields((ThawTeamFolder)value, writer);
+                    return;
+                }
                 if (value is AccountCaptureChangePolicy)
                 {
                     WriteProperty(".tag", "account_capture_change_policy", writer, enc.StringEncoder.Instance);
@@ -19787,6 +19815,8 @@ namespace Dropbox.Api.TeamLog
                         return TeamFolderSpaceLimitsChangeNotificationTarget.Decoder.DecodeFields(reader);
                     case "team_selective_sync_settings_changed":
                         return TeamSelectiveSyncSettingsChanged.Decoder.DecodeFields(reader);
+                    case "thaw_team_folder":
+                        return ThawTeamFolder.Decoder.DecodeFields(reader);
                     case "account_capture_change_policy":
                         return AccountCaptureChangePolicy.Decoder.DecodeFields(reader);
                     case "admin_email_reminders_changed":
@@ -54589,6 +54619,76 @@ namespace Dropbox.Api.TeamLog
                 protected override TeamSelectiveSyncSettingsChanged Create()
                 {
                     return TeamSelectiveSyncSettingsChanged.Instance;
+                }
+
+            }
+
+            #endregion
+        }
+
+        /// <summary>
+        /// <para>(team_folders) Thawed team folder</para>
+        /// </summary>
+        public sealed class ThawTeamFolder : EventTypeArg
+        {
+            #pragma warning disable 108
+
+            /// <summary>
+            /// <para>The encoder instance.</para>
+            /// </summary>
+            internal static enc.StructEncoder<ThawTeamFolder> Encoder = new ThawTeamFolderEncoder();
+
+            /// <summary>
+            /// <para>The decoder instance.</para>
+            /// </summary>
+            internal static enc.StructDecoder<ThawTeamFolder> Decoder = new ThawTeamFolderDecoder();
+
+            /// <summary>
+            /// <para>Initializes a new instance of the <see cref="ThawTeamFolder" />
+            /// class.</para>
+            /// </summary>
+            private ThawTeamFolder()
+            {
+            }
+
+            /// <summary>
+            /// <para>A singleton instance of ThawTeamFolder</para>
+            /// </summary>
+            public static readonly ThawTeamFolder Instance = new ThawTeamFolder();
+
+            #region Encoder class
+
+            /// <summary>
+            /// <para>Encoder for  <see cref="ThawTeamFolder" />.</para>
+            /// </summary>
+            private class ThawTeamFolderEncoder : enc.StructEncoder<ThawTeamFolder>
+            {
+                /// <summary>
+                /// <para>Encode fields of given value.</para>
+                /// </summary>
+                /// <param name="value">The value.</param>
+                /// <param name="writer">The writer.</param>
+                public override void EncodeFields(ThawTeamFolder value, enc.IJsonWriter writer)
+                {
+                }
+            }
+
+            #endregion
+
+            #region Decoder class
+
+            /// <summary>
+            /// <para>Decoder for  <see cref="ThawTeamFolder" />.</para>
+            /// </summary>
+            private class ThawTeamFolderDecoder : enc.StructDecoder<ThawTeamFolder>
+            {
+                /// <summary>
+                /// <para>Create a new instance of type <see cref="ThawTeamFolder" />.</para>
+                /// </summary>
+                /// <returns>The struct instance.</returns>
+                protected override ThawTeamFolder Create()
+                {
+                    return ThawTeamFolder.Instance;
                 }
 
             }
